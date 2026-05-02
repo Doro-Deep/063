@@ -134,9 +134,10 @@ class Player:
             self.vy *= self.friction
             
             speed = math.sqrt(self.vx * self.vx + self.vy * self.vy)
-            if speed > self.max_speed:
-                self.vx = (self.vx / speed) * self.max_speed
-                self.vy = (self.vy / speed) * self.max_speed
+            if speed > self.max_speed and speed > 0.0001:
+                inv_speed = 1.0 / speed
+                self.vx = self.vx * inv_speed * self.max_speed
+                self.vy = self.vy * inv_speed * self.max_speed
         
         if self.is_dashing:
             self.vx = self.dash_vx
